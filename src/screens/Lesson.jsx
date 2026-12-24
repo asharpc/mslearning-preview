@@ -1,31 +1,29 @@
-import { useState } from 'react';
+import { SAMPLE_HLS } from '../branding.js';
 import { useStore } from '../store.jsx';
-import { Bar, Header, Icon, SubjectArt } from '../ui.jsx';
-import { ChapterRow } from './Learn.jsx';
+import { topicsFor } from '../syllabus.js';
+import { Header, Icon, LinkRow } from '../ui.jsx';
+import VideoPlayer from '../VideoPlayer.jsx';
 
 export default function Lesson() {
-  const { current, lesson, go } = useStore();
-  const [playing, setPlaying] = useState(false);
-  const title = current.chapters.includes(lesson) ? lesson : current.chapters[0];
-  const upNext = current.chapters.map((c, i) => i).filter((i) => current.chapters[i] !== title).slice(0, 2);
+  const { current, path, place, keyOf, positions, savePosition, isDone, markDone, openLesson, go } = useStore();
+  const { chapter, topic, name } = place(path);
+  const key = keyOf(path);
+  const lessons = topicsFor(current.id, chapter).flatMap((t, ti) => t.subtopics.map((sub, si) => ({ name: sub, topic: t.name, path: [path[0], ti, si] })));
+  const here = lessons.findIndex((l) => l.path.join() === path.join());
+  const upNext = lessons.slice(here + 1, here + 3);
   return (
     <div className="scroll">
-      <Header title={current.name} back={() => go('learn')} />
+      <Header title={chapter} back={() => go('chapter')} />
       <div className="body">
-        <div className="video" style={{ background: current.color }}>
-          <SubjectArt id={current.id} size={250} />
-          <div className="player">
-            <button type="button" className="round white" aria-label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying(!playing)}><Icon name={playing ? 'pause' : 'play'} size={20} weight={2.6} /></button>
-            <Bar value={56} className="grow" /><small>18:04 / 32:10</small>
-          </div>
-        </div>
-        <div className="stack"><h2 className="title">{title}</h2><span className="muted">Continues from where you stopped</span></div>
+        <VideoPlayer src={SAMPLE_HLS} title={name} subject={current} startAt={positions[key] || 0}
+          onPosition={(s) => savePosition(key, s)} onDone={() => { if (!isDone('video', path)) markDone('video', path); }} />
+        <div className="stack"><h2 className="title">{name}</h2><span className="muted">{topic}</span></div>
         <div className="lesson-actions">
-          <button type="button" onClick={() => go('learn', { tab: 'Notes' })}><Icon name="notes" />Notes</button>
-          <button type="button" onClick={() => go('practice', { subject: 'phys' })}><Icon name="list" />Practice</button>
+          <button type="button" onClick={() => openLesson(current.id, path, 'notes')}><Icon name="notes" />Notes</button>
+          <button type="button" onClick={() => openLesson(current.id, path, 'practice')}><Icon name="list" />Quiz</button>
           <button type="button" onClick={() => go('doubts')}><Icon name="doubts" />Ask doubt</button>
         </div>
-        <div><h2 className="list-title">Up next</h2>{upNext.map((i) => <ChapterRow key={i} index={i} />)}</div>
+        {upNext.length > 0 && <div><h2 className="list-title">Up next</h2>{upNext.map((l) => <LinkRow key={l.path.join()} title={l.name} detail={`${l.topic}, video`} onClick={() => openLesson(current.id, l.path)} />)}</div>}
       </div>
     </div>
   );

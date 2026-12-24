@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../store.jsx';
-import { Header, Icon, SubjectTile } from '../ui.jsx';
+import { Header, Icon, ProfileButton, SubjectTile } from '../ui.jsx';
 
 const REPLY = 'See the lesson from 18:04. It shows this step by step.';
 const CHAT = {
@@ -27,7 +27,7 @@ export default function Doubts() {
   ];
   return (
     <div className="doubts">
-      <Header title="Physics faculty" back={() => go('home')} />
+      <Header title="Physics faculty" back={() => go('home')}><ProfileButton /></Header>
       <div className="chat">
         <div className="topic"><SubjectTile id="phys" color="#ECE6FB" /><span className="grow"><small>About this lesson</small><b>{subjects[0].chapters[0]}</b></span></div>
         {messages.map((m, i) => <div key={i} className={`bubble${m.mine ? ' mine' : ''}`}><span>{m.text}</span><small>{m.when}</small></div>)}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DAYS, TODAY } from '../data.js';
 import { useStore } from '../store.jsx';
-import { Icon, TaskRow } from '../ui.jsx';
+import { Icon, ProfileButton, TaskRow } from '../ui.jsx';
 
 export default function Plan() {
   const { tasks, addTask } = useStore();
@@ -16,7 +16,7 @@ export default function Plan() {
   };
   return (
     <div className="scroll plan">
-      <header className="stack"><small className="muted">December 2026</small><h1 className="title">{DAYS.find((d) => d[1] === day)[2]}, {shown.length} {shown.length === 1 ? 'task' : 'tasks'}</h1></header>
+      <header className="page-top"><div className="stack"><small className="muted">December 2026</small><h1 className="title">{DAYS.find((d) => d[1] === day)[2]}, {shown.length} {shown.length === 1 ? 'task' : 'tasks'}</h1></div><ProfileButton /></header>
       <div className="days" role="group" aria-label="Day">
         {DAYS.map(([name, n]) => (
           <button key={n} type="button" aria-pressed={n === day} onClick={() => setDay(n)}>
