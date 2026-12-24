@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import Hls from 'hls.js';
-import { Icon, SubjectArt } from './ui.jsx';
+import { AskButton, Icon, SubjectArt, clock } from './ui.jsx';
 
 const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
-const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /**
  * Plays an HLS (.m3u8) address. Nothing is downloaded until the student presses play.
  * clip { from, to } plays only that part, in seconds. The student can go back but not skip ahead.
  */
-export default function VideoPlayer({ src, title, subject, live = false, startAt = 0, onPosition, onDone, clip, onClipEnd, onFail }) {
+export default function VideoPlayer({ src, title, subject, live = false, startAt = 0, onPosition, onDone, clip, onClipEnd, onFail, onAsk }) {
   const box = useRef(null);
   const video = useRef(null);
   const hls = useRef(null);
@@ -85,6 +84,12 @@ export default function VideoPlayer({ src, title, subject, live = false, startAt
     else video.current.webkitEnterFullscreen?.();
   };
 
+  const ask = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    if (started && !live) save(time);
+    onAsk(live ? undefined : Math.floor(time) || undefined);
+  };
+
   return (
     <div className="video-box" ref={box}>
       <div className={`video${started ? ' is-started' : ''}`} style={{ background: started ? undefined : subject.color }}>
@@ -98,6 +103,7 @@ export default function VideoPlayer({ src, title, subject, live = false, startAt
           <div className="video-message" role="alert"><p>The video did not load. Check your internet connection.</p><button type="button" className="pill light" onClick={() => setAttempt(attempt + 1)}>Try again</button></div>
         ) : waiting ? <div className="video-message" role="status">Loading video</div>
           : !playing && <button type="button" className="big-play" aria-label={`Play ${title}`} onClick={toggle}><Icon name="play" size={30} /></button>}
+        {onAsk && <AskButton onClick={ask} />}
       </div>
       {started && !failed && (
         <div className="controls">

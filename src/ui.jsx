@@ -11,6 +11,7 @@ const PATHS = {
   hide: 'M12 6l-6 6 6 6M19 6l-6 6 6 6', menu: 'M5 7h14M5 12h14M5 17h9', pin: 'M4 5h16v14H4zM10 5v14',
   notes: 'M6 3h9l4 4v14H6zM9 11h7M9 15h7', list: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',
   live: 'M3 7h12v10H3zM15 11l6-3v8l-6-3M8 10v4l3-2z',
+  close: 'M6 6l12 12M18 6L6 18',
   replay: 'M5 12a7 7 0 1 0 2.5-5.4M5 4v4h4', full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', file: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', download: 'M12 4v11M7 11l5 5 5-5M5 20h14', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
   camera: 'M4 7h4l2-3h4l2 3h4v12H4zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   mic: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4',
@@ -97,3 +98,8 @@ export function ProfileButton() {
   const { go } = useStore();
   return <button type="button" className="round" aria-label="Profile and settings" onClick={() => go('me')}><Icon name="me" /></button>;
 }
+
+export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+/** Sits over a video, class or PDF. Opens the doubts chat with that item pinned. */
+export const AskButton = ({ onClick }) => <button type="button" className="ask-button" aria-label="Ask a doubt about this" onClick={onClick}><Icon name="doubts" size={18} weight={2.2} />Ask</button>;

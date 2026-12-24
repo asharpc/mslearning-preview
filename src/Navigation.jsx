@@ -84,7 +84,7 @@ export function SideMenu({ allowAll }) {
             <div className="drawer-foot">
               <button type="button" onClick={() => set({ showRail: !showRail, menuOpen: false })}><b className="grow">{showRail ? 'Hide the left bar' : 'Keep on the left'}</b><Icon name={showRail ? 'hide' : 'pin'} size={20} /></button>
               <button type="button" onClick={() => go('courses')}><span className="grow"><small>Course</small><b>{course.name}</b></span><Icon name="next" size={20} /></button>
-              {!resourcesOnly && <button type="button" onClick={() => go('homeView')}><b className="grow">Change home view</b><Icon name="next" size={20} /></button>}
+              {!resourcesOnly && <button type="button" onClick={() => go('homeView')}><b className="grow">Customise home</b><Icon name="next" size={20} /></button>}
             </div>
           </nav>
         </div>

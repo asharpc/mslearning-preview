@@ -2,11 +2,11 @@ import { SUBJECTS } from '../data.js';
 import { makePdf } from '../make-pdf.js';
 import { useStore } from '../store.jsx';
 import { pointsFor, topicsFor } from '../syllabus.js';
-import { Header, Icon } from '../ui.jsx';
+import { AskButton, Header, Icon } from '../ui.jsx';
 
 /** Shows a PDF's page and downloads it. The real app loads the uploaded file instead of making a sample. */
 export default function Pdf() {
-  const { pdf, course, go } = useStore();
+  const { pdf, course, resourcesOnly, askAbout, goBack } = useStore();
   const { subject, chapter, topic } = pdf;
   const name = SUBJECTS[subject].name;
   const title = topic || chapter || `${name} summary`;
@@ -22,9 +22,10 @@ export default function Pdf() {
   };
   return (
     <div className="scroll pdf-screen">
-      <Header title="PDF" back={() => go('learn', { learnTab: 'resources' })} />
+      <Header title="PDF" back={() => goBack('learn', { learnTab: 'resources' })} />
       <div className="body fill">
-        <article className="page" style={{ borderColor: SUBJECTS[subject].deep }}>
+        <article className="page has-ask" style={{ borderColor: SUBJECTS[subject].deep }}>
+          {!resourcesOnly && <AskButton onClick={() => askAbout({ type: 'pdf', subject, title, detail: [name, topic && chapter].filter(Boolean).join(', '), pdf })} />}
           <small>{where}</small><h2 className="title">{title}</h2>
           <h3>In this PDF</h3><ul>{contents.map((c) => <li key={c}>{c}</li>)}</ul>
           {points.length > 0 && <><h3>Key points</h3><ul>{points.map((x) => <li key={x}>{x}</li>)}</ul></>}

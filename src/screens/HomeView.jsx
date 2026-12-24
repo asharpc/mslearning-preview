@@ -16,7 +16,7 @@ export default function HomeView() {
   };
   return (
     <div className="scroll">
-      <Header title="Home view" back={() => go('me')} />
+      <Header title="Customise home" back={() => go('me')} />
       <div className="body">
         <p className="lead">Pick what you want to see first. You can change it any time.</p>
         <div className="view-cards" role="group" aria-label="Home view">
